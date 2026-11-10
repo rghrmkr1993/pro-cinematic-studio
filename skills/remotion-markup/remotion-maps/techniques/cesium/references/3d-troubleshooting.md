@@ -1,4 +1,4 @@
-# 3D Flyover — troubleshooting
+# 3D Flyover - troubleshooting
 
 ## The headless dead-end (why we render through Remotion)
 
@@ -10,15 +10,15 @@ succeeds (terrain data is reachable). Dead-ends tried, all failed:
 
 - default render loop, manual `scene.render()`, manual `viewer.render()`, headed mode (context-destroyed).
 
-**What works:** render Cesium **through Remotion** — same headless Chrome, but driven by Remotion's frame
+**What works:** render Cesium **through Remotion** - same headless Chrome, but driven by Remotion's frame
 loop with these four non-negotiables:
 
-1. `useDefaultRenderLoop = false` — drive frames by hand.
+1. `useDefaultRenderLoop = false` - drive frames by hand.
 2. Per frame call **`viewer.render()`**, NOT `scene.render()`. `viewer.render()` does the full frame
    (`initializeFrame` → tile streaming → render); `scene.render()` skips frame-init, so tiles never
    advance and the globe never appears. **This is the single most important line.**
 3. `contextOptions: { webgl: { preserveDrawingBuffer: true } }` so Remotion's screenshot captures pixels.
-4. Gate init + every frame with `delayRender(…, {timeoutInMilliseconds})` — tile loading can exceed Remotion's
+4. Gate init + every frame with `delayRender(…, {timeoutInMilliseconds})` - tile loading can exceed Remotion's
    default; use 60–120 s.
 
 The standalone `flythrough.html` / `render.mjs` / `probe.mjs` from the original spike are kept only as the

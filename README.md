@@ -1,4 +1,4 @@
-# Pro Cinematic Studio 1.1.0
+# Pro Cinematic Studio 1.1.1
 
 > **Third-party licences:** this repo is public, so the components that came with no licence file (HyperFrames, the edit studio, Adil's skills, the Seedance packs), and Remotion with its company-size rule, are visible to anyone. If any of their owners object, the repo can be made private in GitHub settings. See THIRD_PARTY.md for every component and its source.
 
@@ -74,7 +74,7 @@ Install on a clean machine (or after you remove or rename the personal copies):
 
 One-step install once the package is in a marketplace (Claude Code 2.1.275 or later): `/plugin install pro-cinematic-studio --marketplace <owner>/<repo>`
 
-1. Unzip `pro-cinematic-studio-1.1.0.zip` to a folder, for example `C:/plugins/pro-cinematic-studio`.
+1. Unzip `pro-cinematic-studio-1.1.1.zip` to a folder, for example `C:/plugins/pro-cinematic-studio`.
 2. Wrap it in a local marketplace (a folder holding `.claude-plugin/marketplace.json` that lists the plugin with `"source": "./pro-cinematic-studio"`), then:
 
        claude plugin marketplace add <marketplace-folder>
@@ -88,6 +88,10 @@ Uninstall:
     claude plugin marketplace remove <marketplace-name>
 
 Path note: bundled files that pointed at `~/.claude/skills/<bundled skill>/` now use `${CLAUDE_PLUGIN_ROOT}/skills/<bundled skill>/` so they resolve inside the plugin. Files that say "read ~/.claude/skills/<name>/SKILL.md if the Skill tool is unavailable" are generic fallbacks and apply only to personal-skill installs.
+
+## Rebuilding this package
+
+`python build-plugin.py --version 1.1.1 --zip` (in the package folder) refreshes the bundled skills and agents from the owner's `~/.claude`, applies the path rewrite, the slim rules and the checks, then writes the build folder and zip. The dropped-path list is printed on every run.
 
 ## Optional companions (not bundled)
 
@@ -110,6 +114,7 @@ Plain English words that matched skill names in the scan (image, qa, spec, start
 
 ## Changelog
 
+- 1.1.1: maintenance release: strict-YAML fixes for two agents, repeatable build script, smaller package, licence notes
 - 1.1.0: cast-real-people skill and casting-director agent (consented real faces only). 72 skills, 15 agents. All bundled skills and agents refreshed from source. Real faces require a signed likeness release; not legal advice.
 - 1.0.1: adds story-and-screenplay (71 skills); refreshed creative-studio, film-studio and the crew agents from source; bundled-skill paths use ${CLAUDE_PLUGIN_ROOT}.
 - 1.0.0: first release. 70 skills, 14 agents, wired internally; third-party notices preserved; `${CLAUDE_PLUGIN_ROOT}` paths for bundled-skill references.

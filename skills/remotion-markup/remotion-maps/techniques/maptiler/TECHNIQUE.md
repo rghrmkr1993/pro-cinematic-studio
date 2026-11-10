@@ -67,14 +67,14 @@ Strip clutter on `load`: remove `symbol` layers (place labels) and `/other borde
 
 Use as reference:
 
-- `assets/RiverReveal.tsx` — the main component.
-- `assets/MapTilerVectorElement.ts` — filtered MapTiler Planet elements.
-- `assets/CountryLabel.tsx` — reusable example label.
-- `assets/tokens.ts` — example palette and durations.
-- `assets/example-Root.tsx` — minimal composition scaffold.
-- `assets/sample-data/` — example route and generated country metadata.
-- `scripts/prep-geo.mjs` — geo pipeline.
-- `references/map-explainer-architecture.md` — timing model and implementation.
-- `references/map-data-sources.md` — provider vector versus custom GeoJSON selection.
-- `references/map-geo-prep.md` — basemap stripping and geo preparation.
-- `references/render-stability.md` — camera motion and stable headless renders.
+- `assets/RiverReveal.tsx` - the main component.
+- `assets/MapTilerVectorElement.ts` - filtered MapTiler Planet elements.
+- `assets/CountryLabel.tsx` - reusable example label.
+- `assets/tokens.ts` - example palette and durations.
+- `assets/example-Root.tsx` - minimal composition scaffold.
+- `assets/sample-data/` - example route and generated country metadata.
+- `scripts/prep-geo.mjs` - geo pipeline.
+- `references/map-explainer-architecture.md` - timing model and implementation.
+- `references/map-data-sources.md` - provider vector versus custom GeoJSON selection.
+- `references/map-geo-prep.md` - basemap stripping and geo preparation.
+- `references/render-stability.md` - camera motion and stable headless renders.

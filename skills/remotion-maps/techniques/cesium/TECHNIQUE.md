@@ -1,4 +1,4 @@
-# CesiumJS — 3D flyovers in Remotion
+# CesiumJS - 3D flyovers in Remotion
 
 Instructions for achieving map animations with "flight-simulator" perspective in Remotion.
 
@@ -80,10 +80,10 @@ GeoJSON centerline before the component applies its final curve smoothing.
 
 ## Files
 
-- `assets/CesiumFlythrough.tsx` — reusable two-mode component.
-- `assets/flight-path.ts` — dependency-free Chaikin route smoothing.
-- `assets/example-Root.tsx` — landscape and city compositions.
-- `assets/cesium-path.json` — sample landscape route.
-- `assets/city-path.json` — sample city route.
-- `assets/sample-river.geojson` — sample path-preparation input.
-- `scripts/prep-cesium-path.mjs` — dependency-free landscape route preparation.
+- `assets/CesiumFlythrough.tsx` - reusable two-mode component.
+- `assets/flight-path.ts` - dependency-free Chaikin route smoothing.
+- `assets/example-Root.tsx` - landscape and city compositions.
+- `assets/cesium-path.json` - sample landscape route.
+- `assets/city-path.json` - sample city route.
+- `assets/sample-river.geojson` - sample path-preparation input.
+- `scripts/prep-cesium-path.mjs` - dependency-free landscape route preparation.

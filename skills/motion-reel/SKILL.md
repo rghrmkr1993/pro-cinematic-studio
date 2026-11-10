@@ -1,6 +1,7 @@
 ---
 name: motion-reel
-description: "Make a product launch video, showreel, motion ad, animated explainer, kinetic type or UI-morph film rendered from code (deterministic seek(t) canvas + Playwright + ffmpeg, synthesized beat-synced sound, self-critique loop). Use for any video, reel, launch film or motion graphics request, even if the user never names this skill. Sources: 0xMovez course and ridark_eth article on Opus 5.5 motion studios (Sep/Oct 2026), proven on Windows 11."
+description: "Make a product launch video, showreel, motion ad, animated explainer, kinetic type or UI-morph film rendered from code (seek(t) canvas, Playwright, ffmpeg, synthesized sound, critique loop). Use for any video, reel or launch film request."
+author: Raghuram K Ravi
 ---
 Part of the cinematic pipeline: entry point creative-studio
 
@@ -32,7 +33,7 @@ Always also list non-token costs (Higgsfield/ElevenLabs credits, render time) an
 7. Deliver: out/final.mp4 (every requested format), loop_check.mp4, poster.png, contact.png, README, plus one line on what to improve next. Never publish or send anything without the user's yes.
 
 ## Setup (already done on this machine, 2026-10-06)
-Node 22, ffmpeg 9, Python 3.14 with numpy/librosa 1.0/soundfile, Playwright chromium (if it wants a revision that is not installed, launch with `executablePath` of the installed one). Effort: medium for small fixes, xhigh for new films, max for launch pieces. Optional: `npx skills add remotion-dev/skills`, `npx skills add heygen-com/hyperframes`, plugin `claude-animation` (buildwithhanif). Name a framework explicitly only when reuse (series, data-driven) needs it; Opus defaults to zero-dependency route A and writes magic-number code, so ask for named constants and lib/motion.js when maintainability matters.
+Node 22, ffmpeg 9, Python 3.14 with numpy/librosa 1.0/soundfile, Playwright chromium (if it wants a revision that is not installed, launch with `executablePath` of the installed one). Effort: medium for small fixes, xhigh for new films, max for launch pieces. Optional: `npx skills add remotion-dev/skills`, `npx skills add heygen-com/hyperframes`, plugin `claude-animation`. Name a framework explicitly only when reuse (series, data-driven) needs it; Opus defaults to zero-dependency route A and writes magic-number code, so ask for named constants and lib/motion.js when maintainability matters.
 
 ## Render contract (also the project CLAUDE.md)
 - Film = pure function of time: `window.seek(t)` paints frame t. No CSS transitions, timers, rAF in render mode, no carried state. Seeded noise (mulberry32), never Math.random.
@@ -75,4 +76,4 @@ Measured: 15 s render takes about 70 to 110 s; final -14.4 LUFS; loop seam 63 dB
 Watercolor 45 s short: 62.7M tokens (96% cache reads), 163 model calls, about $34 API list, about 6.75 h (1.5 h hands-on), 12 min laptop render: budget iteration, not one-shots. Agency launch video was about $1,000+; here 30 to 45 min agent time for a 20 to 40 s film plus critique rounds. Productised offer: music, mascot in any style, product features, closing offer, any language, up to 3 edits. For the user's India clients quote in INR and cap scope at 3 edits. Benchmarks: Steve Jobs film (about 8.7k lines, 23 transitions, 3,570 frames in under 5 min), "Small print" (one index.html, no image assets).
 
 ## Repos
-JohnHeibel/PDoomVideo, JohnHeibel/ClaudeAnimationBase, buildwithhanif/claude-animation-skill, heygen-com/hyperframes, remotion.dev/docs/ai/skills, WinterArc21/Battle-of-Austerlitz-Film, guanmo-ai/awesome-ai-motion, athemeroy/awesome-opus-5-5-videos.
+heygen-com/hyperframes, remotion.dev/docs/ai/skills (public motion tooling docs).

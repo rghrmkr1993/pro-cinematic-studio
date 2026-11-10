@@ -1,6 +1,6 @@
 # Map element data sources
 
-Choose the source independently for every story element. A single map can—and often should—mix
+Choose the source independently for every story element. A single map can-and often should-mix
 provider vectors with custom geodata.
 
 ## Decision rule

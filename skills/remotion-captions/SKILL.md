@@ -1,7 +1,7 @@
 ---
-name: "remotion-captions"
-description: "Transcribing, displaying and animating captions"
-version: 4.0.534
+name: remotion-captions
+description: Transcribing, displaying and animating captions
+version: 4.0.539
 ---
 
 Licence note: Remotion is free only for individuals and for-profit companies with 3 or fewer employees. The owner will not buy a Company License. Use Remotion only for the owner's own freelance or personal work, or if the owner confirms the client has 3 or fewer employees; otherwise use motion-reel or hyperframes (Apache-2.0) instead.
@@ -39,6 +39,6 @@ To import captions from a .srt file, load the [import-srt-captions.md](import-sr
 
 ## Post-creation
 
-After you're done, load this skill: Remotion Best Practices
+After you're done, load this skill: [Remotion Best Practices](../remotion-best-practices/SKILL.md)
 
 If not alreay done, open the Remotion Studio, unless instructed otherwise.

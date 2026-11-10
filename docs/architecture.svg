@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1170" width="1400" height="1170" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="ti de"><title id="ti">Pro Cinematic Studio architecture</title><desc id="de">Five layers: owner, creative-studio entry point, 15-agent crew pipeline, 72-skill library, and engines. Guardrails and example job flow.</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FBBF24"/></marker></defs>
 <rect width="1400" height="1170" fill="#0F172A"/>
-<text x="30" y="38" font-size="24" fill="#F1F5F9" font-weight="700" text-anchor="start">Pro Cinematic Studio 1.1.0: layers, wiring and job flow</text>
+<text x="30" y="38" font-size="24" fill="#F1F5F9" font-weight="700" text-anchor="start">Pro Cinematic Studio 1.1.1: layers, wiring and job flow</text>
 <text x="30" y="60" font-size="13" fill="#CBD5E1" font-weight="400" text-anchor="start">72 skills, 15 crew agents, 3 engines. A brief goes in, a graded, scored and delivered film comes out.</text>
 <rect x="30" y="78" width="1060" height="66" rx="12" fill="#162033" stroke="#475569" stroke-width="1.2"/>
 <text x="48" y="100" font-size="12" fill="#FBBF24" font-weight="700" text-anchor="start">1  YOU (THE OWNER)</text>

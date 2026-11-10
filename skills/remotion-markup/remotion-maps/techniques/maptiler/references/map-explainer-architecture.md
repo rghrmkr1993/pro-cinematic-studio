@@ -1,4 +1,4 @@
-# Map Explainer — architecture reference
+# Map Explainer - architecture reference
 
 Deep detail behind `TECHNIQUE.md`: the timing model, the river reveal + electric head, the per-country
 sequence, and label projection. The supplied values are examples, not a production style system.
@@ -21,7 +21,7 @@ delayRender → setData/setPaintProperty → map.once('idle', continueRender) �
 For an animated camera, read `render-stability.md`: the MapTiler renderer remains static and a CSS plate
 transform supplies the camera choreography.
 
-## 2. Timing model — time-based; beat length derived from the sequences
+## 2. Timing model - time-based; beat length derived from the sequences
 
 Everything keys off **seconds** (`t = frame / fps`), not reveal-units. The river draws over a window;
 each country **triggers when the river reaches it** and runs a fixed sequence. The beat is exactly as
@@ -35,7 +35,7 @@ const trigger = (c) => RIVER_START + META[c].stop * (RIVER_END - RIVER_START);  
 const reveal = interpolate(t, [RIVER_START, RIVER_END], [0,1], { ...clamp, easing: Easing.bezier(0.645, 0.045, 0.355, 1) });
 ```
 
-**Constant durations matter:** drive the border draw by _time since trigger_, not a slice of the reveal —
+**Constant durations matter:** drive the border draw by _time since trigger_, not a slice of the reveal -
 otherwise complex or long borders flash by in a fraction of a second.
 
 ## 3. Provider-vector animation
@@ -48,9 +48,9 @@ Do not assume tiled geometry has a global order. Provider features are split at 
 colour, width, blur, radius, fill, and feature-state changes are reliable; semantic start-to-end line
 draws are not. Bake ordered GeoJSON when the direction of the draw carries meaning.
 
-## 4. Custom line animation — reveal + electric draw-head
+## 4. Custom line animation - reveal + electric draw-head
 
-The "electricity" is a **white-hot head** leading the draw — the last few % of the drawn line in its own
+The "electricity" is a **white-hot head** leading the draw - the last few % of the drawn line in its own
 bright + glow layers, faded out once the river completes.
 
 ```ts
@@ -67,9 +67,9 @@ map.setPaintProperty("river-head", "line-opacity", headFade);
 
 Layers, bottom→top: `river-glow` (electric blue `#49C6FF`, w11, op0.32, blur6) → `river-line`
 (icy core `#E8F7FF`, w3) → `river-headglow` (`rgba(120,225,255,.95)`, w16, blur9) → `river-head`
-(white `#FFFFFF`, w4.5). **No dark casing** — the bright icy core reads over every fill on its own.
+(white `#FFFFFF`, w4.5). **No dark casing** - the bright icy core reads over every fill on its own.
 
-## 5. Country animation — border draws → fill blooms → label rises
+## 5. Country animation - border draws → fill blooms → label rises
 
 Triggered by river arrival, each country runs three sequential phases. The border is a **darker shade**
 of the country colour (the electricity is on the river, not here).
@@ -88,7 +88,7 @@ const lp = clamp01((lt - BORDER_S - FILL_S) / LABEL_S);
 ```
 
 `sliceBorder(d, fromKm, toKm)` reveals a portion of a complete (possibly multi-segment) border as a
-MultiLineString, slicing each segment by cumulative length — no joins across gaps and no viewport crop:
+MultiLineString, slicing each segment by cumulative length - no joins across gaps and no viewport crop:
 
 ```ts
 const sliceBorder = (d, fromKm, toKm) => {
@@ -106,7 +106,7 @@ const sliceBorder = (d, fromKm, toKm) => {
 Choose fill, border, and river colours in the production's local token file. The bundled token values are
 examples only; do not carry a source project's palette into another production.
 
-## 6. Labels — HTML overlay, projected each frame
+## 6. Labels - HTML overlay, projected each frame
 
 Labels are React, not map symbols (full typography control). `CountryLabel` is an example accent-rule,
 rise-and-fade treatment; select the typeface and final values in the production.
@@ -122,7 +122,7 @@ setLabels(pos);                          // re-render the overlay; effect deps e
 and `pointerEvents:none`. Select font, weight, size, spacing, contrast, and colour from the production's
 own type and palette system.
 
-## 7. Camera — fixed map plate for any movement
+## 7. Camera - fixed map plate for any movement
 
 Read `render-stability.md`. Do not use per-frame `map.jumpTo()` for a moving 2D shot; it can shimmer in
 headless renders even on satellite imagery. Interpolate the intended camera for the CSS plate transform,

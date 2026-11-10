@@ -1,13 +1,13 @@
 ---
-name: "remotion-docs"
-description: "Search Remotion documentation"
-version: 4.0.534
+name: remotion-docs
+description: Search Remotion documentation
+version: 4.0.539
 ---
 
 Licence note: Remotion is free only for individuals and for-profit companies with 3 or fewer employees. The owner will not buy a Company License. Use Remotion only for the owner's own freelance or personal work, or if the owner confirms the client has 3 or fewer employees; otherwise use motion-reel or hyperframes (Apache-2.0) instead.
 
 This skill teaches you how to discover and read current Remotion documentation.
-If this is not relevant, load Remotion Best Practices instead.
+If this is not relevant, load [Remotion Best Practices](../remotion-best-practices/SKILL.md) instead.
 
 ## Searching the docs
 
